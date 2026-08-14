@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  
+  --color-brand-primary: #DB4444;
+  --color-brand-hover: #000000;
+  --color-brand-active: #00FF66;
+  --color-surface-dark: #000000;
+  --color-surface-light: #FAFAFA;
+  --color-text-main: #000000;
+  --color-text-brand: #DB4444;
+  --color-text-inverse: #FAFAFA;
+  --color-text-success: #00FF66;
+  
+  --spacing-Buttons-Primary : px-12 py-4;
+  --radius-Buttons-Primary : rounded-sm;
+  
+}
+
+@layer base {
+  body {
+    @apply bg-surface-light text-text-main;
+  }
+  h1{
+    @apply text-3xl font-bold;
+  }
+  p{
+    @apply text-lg;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-primary text-white font-bold py-2 px-4 rounded h-14 w-58;
+  }
+  .btn-primary:hover {
+    @apply bg-brand-hover;
+  }
+  .btn-primary:active {
+    @apply bg-brand-active;
+  }
+  .border-category {
+    @apply flex flex-col items-center justify-center  border-2 border-surface-dark rounded-md h-37 w-42;
+  }
+
+  .app-container {
+    @apply w-full max-w-[1170px] mx-auto;
+  }
+}
+
+@layer utilities {
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+}
