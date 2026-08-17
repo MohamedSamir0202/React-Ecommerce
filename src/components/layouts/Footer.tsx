@@ -1,90 +1,168 @@
+
 import qrcode from "../../assets/images/qrcode.png";
 import googleplay from "../../assets/images/googleplay.png";
 import appstore from "../../assets/images/appstore.png";
 import SendIcon from "../icons/SendIcon";
-import { FasebookIcon, InstagramIcon, TwitterIcon, LinkendinIcon } from "../icons/SocialIcon";
+import {
+  FasebookIcon,
+  InstagramIcon,
+  TwitterIcon,
+  LinkendinIcon,
+} from "../icons/SocialIcon";
+
 export const Footer = () => {
-    return (
-        <footer className="w-full bg-surface-dark text-surface-light h-[440px]">
-            <div className="app-container flex justify-between py-10">
-                <div>
-                    <h2 className="text-2xl font-bold my-3">Exclusive</h2>
-                    <h3 className="my-3">Subscribe</h3>
-                    <p className="my-3">Get 10% off your first order</p>
-                    <div className="relative my-3">
-                        <input
-                            type="text"
-                            placeholder="Email Address"
-                            className="px-4 py-2 rounded-md border" />
-                        <button className="absolute right-0 top-0 bottom-0"><SendIcon /></button>
-                    </div>    
-                </div>
-                <div>
-                    <h2 className="text-2xl font-bold my-3">Support</h2>
-                    <p className="my-3">111 Bijoy sarani, Dhaka,<br />  DH 1515, Bangladesh.</p>
-                    <p className="my-3">exclusive@gmail.com</p>
-                    <p className="my-3">+88015-88888-9999</p>
-                </div>
-                <div>
-                    <h2 className="text-2xl font-bold my-3">Account</h2>
-                    <ul className="my-3">
-                        <li className="my-3">
-                            <a href="#">My Account</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">Login / Register</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">Cart</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">Wishlist</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">Shop</a>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 className="text-2xl font-bold my-3">Quick Link</h2>
-                    <ul className="my-3">
-                        <li className="my-3">
-                            <a href="#">Privacy Policy</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">Terms Of Use</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">FAQ</a>
-                        </li>
-                        <li className="my-3">
-                            <a href="#">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 className="text-2xl font-bold my-3">Download App</h2>
-                    <p className="my-3">
-                        Save $3 with App New User Only
-                    </p>
-                    <div className="flex gap-2">
-                        <div className="my-3 h-19 w-19">
-                            <img src={qrcode} alt="qrcode" />
-                        </div>
-                        <div className="h-8 w-26 my-2">
-                            <img className="my-2" src={googleplay} alt="googleplay" />
-                            <img src={appstore} alt="appstore" />
-                        </div>
-                    </div>
-                    <div className="flex gap-6 my-3">
-                        <FasebookIcon />
-                        <TwitterIcon />
-                        <InstagramIcon />
-                        <LinkendinIcon />
-                    </div>
-                </div>
+  return (
+    <footer className="w-full bg-surface-dark text-surface-light">
+      <div className="app-container grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 lg:flex lg:justify-between lg:gap-6">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <h2 className="my-3 text-2xl font-bold">Exclusive</h2>
+          <h3 className="my-3">Subscribe</h3>
+          <p className="my-3">Get 10% off your first order</p>
+
+          <div className="relative my-4 w-full max-w-[300px]">
+            <input
+              type="text"
+              placeholder="Email Address"
+              className="w-full rounded-md border border-surface-light bg-transparent px-4 py-2 pr-12 text-surface-light outline-none"
+            />
+
+            <button
+              type="button"
+              className="absolute right-0 top-0 flex h-full w-11 items-center justify-center"
+            >
+              <SendIcon />
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="my-3 text-xl font-bold lg:text-2xl">Support</h2>
+
+          <div className="text-sm leading-7 lg:text-base">
+            <p className="my-2">
+              111 Bijoy sarani, Dhaka,
+              <br />
+              DH 1515, Bangladesh.
+            </p>
+
+            <p className="my-2">exclusive@gmail.com</p>
+
+            <p className="my-2">+88015-88888-9999</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="my-3 text-xl font-bold lg:text-2xl">Account</h2>
+
+          <ul className="my-3 space-y-3 text-sm lg:text-base">
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                My Account
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Login / Register
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Cart
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Wishlist
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Shop
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="my-3 text-xl font-bold lg:text-2xl">Quick Link</h2>
+
+          <ul className="my-3 space-y-3 text-sm lg:text-base">
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Privacy Policy
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Terms Of Use
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                FAQ
+              </a>
+            </li>
+
+            <li>
+              <a href="#" className="transition hover:text-gray-300">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="sm:col-span-2 lg:col-span-1">
+          <h2 className="my-3 text-xl font-bold lg:text-2xl">
+            Download App
+          </h2>
+
+          <p className="my-3 text-sm lg:text-base">
+            Save $3 with App New User Only
+          </p>
+
+          <div className="flex items-center gap-3">
+            <div className="h-20 w-20 shrink-0">
+              <img
+                src={qrcode}
+                alt="qrcode"
+                className="h-full w-full object-contain"
+              />
             </div>
 
-        </footer>
-    )
-}
+            <div className="flex w-28 flex-col gap-2">
+              <img
+                src={googleplay}
+                alt="googleplay"
+                className="w-full object-contain"
+              />
+
+              <img
+                src={appstore}
+                alt="appstore"
+                className="w-full object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="my-5 flex items-center gap-6">
+            <FasebookIcon />
+            <TwitterIcon />
+            <InstagramIcon />
+            <LinkendinIcon />
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-gray-700 py-4 text-center text-xs text-gray-400">
+        Copyright © 2026 Exclusive. All rights reserved.
+      </div>
+    </footer>
+  );
+};
+

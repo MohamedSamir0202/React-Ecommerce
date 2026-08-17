@@ -7,32 +7,25 @@ import Arrival from "../components/pages/Home/Arrival";
 import Sevice from "../components/pages/Home/Service";
 import image from "../assets/images/image.png";
 
-
 function Home() {
   return (
+    <>
+      <Side />
+      <Sales />
+      <Categories />
 
-      <>
-        <Side />
-        <Sales />
-        <Categories />
+      <BestSelling />
 
-        <BestSelling />
+      <section className="app-container my-10">
+        <img src={image} alt="Promo" className="w-full" />
+      </section>
 
-        <section className="app-container my-10">
-          <img
-            src={image}
-            alt="Promo"
-            className="w-full"
-          />
-        </section>
+      <NewProduct />
 
-        <NewProduct />
+      <Arrival />
 
-        <Arrival />
-              
-        <Sevice />
-      </>
-
+      <Sevice />
+    </>
   );
 }
 

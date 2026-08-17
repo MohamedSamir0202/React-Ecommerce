@@ -6,7 +6,11 @@ import Home from "../pages/Home";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
 import Signup from "../pages/Signup";
-
+import Login from "../pages/login";
+import Error404 from "../pages/Error404";
+import Cart from "../pages/Cart";
+import CheckOut from "../pages/CheckOut";
+import Account from "../pages/Account";
 export const router = createBrowserRouter([
   {
     Component: MainLayout,
@@ -29,6 +33,27 @@ export const router = createBrowserRouter([
         path: "signup",
         Component: Signup,
       },
+      {
+        path: "login",
+        Component: Login,
+      },
+      {
+        path: "error404",
+        Component: Error404,
+      },
+      {
+        path: "cart",
+        Component: Cart,
+      },
+      {
+        path: "checkout",
+        Component: CheckOut,
+      },
+      {
+        path: "account",
+        Component: Account,
+      },
+
     ],
   },
 ]);

@@ -43,8 +43,16 @@
     @apply flex flex-col items-center justify-center  border-2 border-surface-dark rounded-md h-37 w-42;
   }
 
+  .border-category-about {
+    @apply flex flex-col items-center justify-center  border-2 border-surface-dark rounded-md h-[230px] w-[270px]
+  }
+
   .app-container {
     @apply w-full max-w-[1170px] mx-auto;
+  }
+
+  .auth-container {
+    @apply w-full max-w-[1305px] h-[781px] mt-[60px] mb-[140px] mr-[135px] ;
   }
 }
 
