@@ -1,27 +1,15 @@
 
-import { useEffect, useState } from "react";
 import LeftIcon from "../../icons/LeftIcon";
 import RightIcon from "../../icons/RightIcon";
 import Button from "../../ui/Button";
 import ProductCard from "../../ui/ProductCard";
-import { getProducts } from "../../../services/productServices";
-import type { ApiProduct } from "../../../types/products";
-
+import { useProducts } from "../../../hooks/useProducts";
+import { useNavigate } from "react-router-dom";
 export default function Sales() {
-  const [products, setProducts] = useState<ApiProduct[]>([]);
-
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        const data = await getProducts();
-        setProducts(data);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    fetchProducts();
-  }, []);
+  const { products, loading, error } = useProducts();
+  const navigate = useNavigate();
+  if (loading) return <h2>Loading...</h2>;
+  if (error) return <h2>{error}</h2>;
 
   return (
     <section className="app-container my-10 border-b pb-10">
@@ -66,6 +54,7 @@ export default function Sales() {
           <ProductCard
             key={product.id}
             product={product}
+            onShowDetails={() => navigate(`/product/${product.id}`)}
           />
         ))}
       </div>

@@ -1,4 +1,47 @@
-export default function Form() {
+import { useState } from "react";
+
+type CheckoutFormData = {
+  firstName: string;
+  company: string;
+  streetAddress: string;
+  apartment: string;
+  townAddress: string;
+  state: string;
+  phone: string;
+  email: string;
+  saveInfo: boolean;
+};
+
+type FormProps = {
+  onChange: (data: CheckoutFormData) => void;
+};
+
+export default function Form({ onChange }: FormProps) {
+  const [formData, setFormData] = useState<CheckoutFormData>({
+    firstName: "",
+    company: "",
+    streetAddress: "",
+    apartment: "",
+    townAddress: "",
+    state: "",
+    phone: "",
+    email: "",
+    saveInfo: false,
+  });
+
+  const handleChange = (
+    field: keyof CheckoutFormData,
+    value: string | boolean
+  ) => {
+    const updatedData = {
+      ...formData,
+      [field]: value,
+    };
+
+    setFormData(updatedData);
+    onChange(updatedData);
+  };
+
   return (
     <div className="w-full">
       <form className="space-y-5">
@@ -13,6 +56,10 @@ export default function Form() {
           <input
             type="text"
             id="name"
+            value={formData.firstName}
+            onChange={(event) =>
+              handleChange("firstName", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -28,6 +75,10 @@ export default function Form() {
           <input
             type="text"
             id="company"
+            value={formData.company}
+            onChange={(event) =>
+              handleChange("company", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -43,6 +94,10 @@ export default function Form() {
           <input
             type="text"
             id="streetAddress"
+            value={formData.streetAddress}
+            onChange={(event) =>
+              handleChange("streetAddress", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -58,6 +113,10 @@ export default function Form() {
           <input
             type="text"
             id="apartment"
+            value={formData.apartment}
+            onChange={(event) =>
+              handleChange("apartment", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -73,6 +132,10 @@ export default function Form() {
           <input
             type="text"
             id="townAddress"
+            value={formData.townAddress}
+            onChange={(event) =>
+              handleChange("townAddress", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -88,6 +151,10 @@ export default function Form() {
           <input
             type="text"
             id="state"
+            value={formData.state}
+            onChange={(event) =>
+              handleChange("state", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -103,6 +170,10 @@ export default function Form() {
           <input
             type="tel"
             id="phone"
+            value={formData.phone}
+            onChange={(event) =>
+              handleChange("phone", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -118,6 +189,10 @@ export default function Form() {
           <input
             type="email"
             id="email"
+            value={formData.email}
+            onChange={(event) =>
+              handleChange("email", event.target.value)
+            }
             className="h-[50px] w-full rounded-sm border-none bg-[#f5f5f5] px-3 text-sm outline-none focus:ring-1 focus:ring-gray-300"
           />
         </div>
@@ -126,6 +201,10 @@ export default function Form() {
           <input
             type="checkbox"
             id="saveInfo"
+            checked={formData.saveInfo}
+            onChange={(event) =>
+              handleChange("saveInfo", event.target.checked)
+            }
             className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-brand-primary"
           />
 

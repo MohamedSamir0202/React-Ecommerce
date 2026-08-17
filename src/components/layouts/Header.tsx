@@ -4,6 +4,8 @@ import CarIcon from "../icons/CarIcon";
 import FavoriteIcon from "../icons/FavoriteIcon";
 import ProfileIcon from "../icons/ProfileIcon";
 import { useState } from "react";
+import { useCartStore } from "../../store/cartStore";
+import { useAuthStore } from "../../store/authStore";
 
 const navLinks = [
   {
@@ -25,8 +27,21 @@ const navLinks = [
 ];
 
 export const Header = () => {
-  const isAuth: boolean = true;
+  const cartItems = useCartStore((state) => state.items);
+  const isAuth = useAuthStore((state) => state.isAuth);
+  const logout = useAuthStore((state) => state.logout);
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className="w-full">
@@ -89,9 +104,18 @@ export const Header = () => {
                 <FavoriteIcon />
               </button>
 
-              <button type="button">
+              <Link
+                to="/cart"
+                className="relative flex items-center justify-center"
+              >
                 <CarIcon />
-              </button>
+
+                {cartCount > 0 && (
+                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-medium text-white">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
 
               {isAuth && (
                 <div className="relative">
@@ -106,7 +130,8 @@ export const Header = () => {
                   {isMenuOpen && (
                     <div className="absolute right-0 top-[52px] z-50 w-[280px] bg-gradient-to-br from-[#aaa8ad] to-[#211a21] px-6 py-4 text-white shadow-xl md:top-[60px] md:w-[350px] md:px-8 md:py-6">
                       <Link
-                        to="account"
+                        to="/account"
+                        onClick={() => setIsMenuOpen(false)}
                         className="flex items-center gap-4 py-3 text-[16px] transition hover:text-gray-300 md:gap-5 md:py-4 md:text-[20px]"
                       >
                         <ProfileIcon />
@@ -139,9 +164,7 @@ export const Header = () => {
 
                       <button
                         type="button"
-                        onClick={() => {
-                          console.log("Logout");
-                        }}
+                        onClick={handleLogout}
                         className="flex w-full items-center gap-4 py-3 text-left text-[16px] transition hover:text-gray-300 md:gap-5 md:py-4 md:text-[20px]"
                       >
                         <ProfileIcon />

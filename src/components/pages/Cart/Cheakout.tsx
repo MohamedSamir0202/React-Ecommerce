@@ -1,4 +1,14 @@
+import { Link } from "react-router-dom";
+import { useCartStore } from "../../../store/cartStore";
+
 export default function Checkout() {
+  const items = useCartStore((state) => state.items);
+
+  const subtotal = items.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+
   return (
     <div className="mb-20 mt-10 flex flex-col gap-10 lg:mb-[140px] lg:flex-row lg:items-start lg:justify-between">
       <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
@@ -22,7 +32,7 @@ export default function Checkout() {
         <div className="space-y-4">
           <div className="flex items-center justify-between border-b pb-3">
             <span>Subtotal:</span>
-            <span>$70</span>
+            <span>${subtotal.toFixed(2)}</span>
           </div>
 
           <div className="flex items-center justify-between border-b pb-3">
@@ -32,16 +42,16 @@ export default function Checkout() {
 
           <div className="flex items-center justify-between">
             <span>Total:</span>
-            <span>$70</span>
+            <span>${subtotal.toFixed(2)}</span>
           </div>
         </div>
 
-        <button
-          type="button"
-          className="mx-auto mt-5 block w-full rounded-sm bg-brand-primary px-8 py-3 text-surface-light sm:w-auto"
-        >
-          Proceed to Checkout
-        </button>
+        <Link
+  to="/checkout"
+  className="mx-auto mt-5 block w-full rounded-sm bg-brand-primary px-8 py-3 text-center text-surface-light sm:w-auto"
+>
+  Proceed to Checkout
+</Link>
       </div>
     </div>
   );

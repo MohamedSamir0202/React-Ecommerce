@@ -11,6 +11,7 @@ import Error404 from "../pages/Error404";
 import Cart from "../pages/Cart";
 import CheckOut from "../pages/CheckOut";
 import Account from "../pages/Account";
+import ProductDetails from "../pages/ProductDetails";
 export const router = createBrowserRouter([
   {
     Component: MainLayout,
@@ -38,7 +39,7 @@ export const router = createBrowserRouter([
         Component: Login,
       },
       {
-        path: "error404",
+        path: "*",
         Component: Error404,
       },
       {
@@ -52,6 +53,10 @@ export const router = createBrowserRouter([
       {
         path: "account",
         Component: Account,
+      },
+      {
+        path: "product/:id",
+        Component: ProductDetails,
       },
 
     ],
